@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SSD1306 Canvas Simulator</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            font-family: system-ui, sans-serif;
+            margin: 0;
+            padding: 24px;
+            display: grid;
+            gap: 16px;
+        }
+
+        .wrap {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 16px;
+            align-items: start;
+        }
+
+        canvas {
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+            background: #111;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, .2);
+        }
+
+        fieldset {
+            border: 1px solid #ccc;
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        button,
+        select,
+        input {
+            font: inherit;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 1px solid #bbb;
+            background: canvas;
+        }
+
+        .row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .muted {
+            opacity: .7;
+        }
+
+        .grid {
+            display: grid;
+            gap: 8px;
+        }
+
+        .code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>SSD1306 Canvas Simulator (128×64)</h1>
+    <div class="wrap">
+        <div class="grid">
+            <canvas id="oled" width="128" height="64"></canvas>
+            <div class="row">
+                <label>Scale: <input type="range" id="scale" min="2" max="10" value="6" /></label>
+                <label><input type="checkbox" id="invert" /> invert</label>
+                <label><input type="checkbox" id="showgrid" /> Gitter</label>
+                <button id="clear">clearDisplay()</button>
+                <button id="demo1">Demo: Primitives</button>
+                <button id="demo2">Demo: Bitmap/Text</button>
+            </div>
+        </div>
+        <fieldset>
+            <legend>Konsole</legend>
+            <div class="grid">
+                <textarea id="repl" rows="14" class="code"
+                    placeholder="// Beispiel:\n// d.drawRect(10,10,50,30,1);\n// d.display();"></textarea>
+                <div class="row">
+                    <button id="run">Ausführen</button>
+                    <button id="reset">Reset</button>
+                </div>
+                <div class="muted">Instanz ist <span class="code">window.d</span>. 1 = weiß, 0 = schwarz.</div>
+            </div>
+        </fieldset>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>
